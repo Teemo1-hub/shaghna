@@ -1,4 +1,5 @@
 {
+  "id": "/shaghna/",
   "name": "شغلنا",
   "short_name": "شغلنا",
   "description": "كل شغلنا المفتوح في مكان واحد",
@@ -23,6 +24,5 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ],
-  "id": "/shaghna/"
+  ]
 }

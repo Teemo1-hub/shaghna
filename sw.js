@@ -1,4 +1,4 @@
-const C = 'shaghna-v2';
+const C = 'shaghna-v3';
 const A = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.ico', './favicon-32.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => Promise.all(A.map((u) => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
@@ -15,5 +15,5 @@ self.addEventListener('fetch', (e) => {
     const copy = res.clone();
     caches.open(C).then((c) => c.put(r, copy));
     return res;
-  }).catch(() => caches.match(r)));
+  }).catch(() => caches.match(r, { ignoreSearch: true }).then((m) => m || caches.match('./index.html'))));
 });
