@@ -1,5 +1,5 @@
-const C = 'shaghna-v4';
-const A = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.ico', './favicon-32.png'];
+const C = 'shaghna-v5';
+const A = ['./', './index.html', './data.json', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.ico', './favicon-32.png'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(C).then((c) => Promise.all(A.map((u) => c.add(u).catch(() => null)))).then(() => self.skipWaiting()));
 });
